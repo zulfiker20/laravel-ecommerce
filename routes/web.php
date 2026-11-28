@@ -412,10 +412,21 @@ Route::delete('/reviews/delete/{id}', [AdminReviewController::class, 'destroy'])
 
 
 use App\Http\Controllers\Front\FrontShopController;
+
 Route::get('/shop', [FrontShopController::class, 'index'])->name('shop.index');
 Route::post('/shop/filter', [FrontShopController::class, 'filter'])->name('shop.filter');
 
 use App\Http\Controllers\Front\FrontCartController;
+
 Route::post('/cart/data/store/{id}', [FrontCartController::class, 'AddToCart']);
 Route::get('/product/mini/cart', [FrontCartController::class, 'AddMiniCart']);
 Route::get('/minicart/product/remove/{rowId}', [FrontCartController::class, 'RemoveMiniCart']);
+
+
+// cart page
+Route::get('/mycart', [FrontCartController::class, 'mycart'])->name('mycart');
+Route::get('/get-cart-product', [FrontCartController::class, 'GetCartProduct']);
+Route::get('/cart-remove/{rowId}', [FrontCartController::class, 'CartRemove']);
+Route::get('/cart-decrement/{rowId}', [FrontCartController::class, 'CartDecrement']);
+Route::get('/cart-increment/{rowId}', [FrontCartController::class, 'CartIncrement']);
+
