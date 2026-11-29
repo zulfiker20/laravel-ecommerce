@@ -430,3 +430,10 @@ Route::get('/cart-remove/{rowId}', [FrontCartController::class, 'CartRemove']);
 Route::get('/cart-decrement/{rowId}', [FrontCartController::class, 'CartDecrement']);
 Route::get('/cart-increment/{rowId}', [FrontCartController::class, 'CartIncrement']);
 
+
+// apply coupon
+Route::post('/coupon-apply', [FrontCartController::class, 'CouponApply']);
+Route::get('/coupon-calculation', [FrontCartController::class, 'CouponCalculation']);
+Route::get('/coupon-remove', [FrontCartController::class, 'CouponRemove']);
+
+
