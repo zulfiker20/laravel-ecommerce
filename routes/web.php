@@ -436,4 +436,12 @@ Route::post('/coupon-apply', [FrontCartController::class, 'CouponApply']);
 Route::get('/coupon-calculation', [FrontCartController::class, 'CouponCalculation']);
 Route::get('/coupon-remove', [FrontCartController::class, 'CouponRemove']);
 
+// checkout
+Route::get('/checkout', [FrontCartController::class, 'CheckoutCreate'])->name('checkout');
 
+use App\Http\Controllers\User\UsercheckoutController;
+
+Route::get('/district-get/ajax/{division_id}', [UsercheckoutController::class, 'DistrictGetAjax']);
+Route::get('/state-get/ajax/{district_id}', [UsercheckoutController::class, 'StateGetAjax']);
+
+Route::post('/checkout/store' , [UsercheckoutController::class, 'CheckoutStore'])->name('checkout.store');

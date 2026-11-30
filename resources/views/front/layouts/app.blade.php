@@ -1068,7 +1068,7 @@ couponCalculation();
         // Coupon Remove End 
     </script>
 
-
+  @stack('scripts')
 </body>
 
 </html>

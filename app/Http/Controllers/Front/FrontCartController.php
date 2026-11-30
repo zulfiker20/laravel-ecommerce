@@ -9,6 +9,8 @@ use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Support\Facades\Session;
 use Carbon\Carbon;
 use App\Models\Coupon;
+use App\Models\Division;
+use Auth;
 
 class FrontCartController extends Controller
 {
@@ -109,16 +111,16 @@ class FrontCartController extends Controller
 
         $row = Cart::get($rowId);
         Cart::update($rowId, $row->qty - 1);
-         if(Session::has('coupon')){
+        if (Session::has('coupon')) {
             $coupon_name = Session::get('coupon')['coupon_name'];
-            $coupon = Coupon::where('coupon_name',$coupon_name)->first();
-           
-           Session::put('coupon',[
-                'coupon_name' => $coupon->coupon_name, 
-                'coupon_discount' => $coupon->coupon_discount, 
-                'discount_amount' => round(Cart::total() * $coupon->coupon_discount/100), 
-                'total_amount' => round(Cart::total() - Cart::total() * $coupon->coupon_discount/100 )
-            ]); 
+            $coupon = Coupon::where('coupon_name', $coupon_name)->first();
+
+            Session::put('coupon', [
+                'coupon_name' => $coupon->coupon_name,
+                'coupon_discount' => $coupon->coupon_discount,
+                'discount_amount' => round(Cart::total() * $coupon->coupon_discount / 100),
+                'total_amount' => round(Cart::total() - Cart::total() * $coupon->coupon_discount / 100)
+            ]);
         }
 
         return response()->json('Decrement');
@@ -129,16 +131,16 @@ class FrontCartController extends Controller
 
         $row = Cart::get($rowId);
         Cart::update($rowId, $row->qty + 1);
-         if(Session::has('coupon')){
+        if (Session::has('coupon')) {
             $coupon_name = Session::get('coupon')['coupon_name'];
-            $coupon = Coupon::where('coupon_name',$coupon_name)->first();
-           
-           Session::put('coupon',[
-                'coupon_name' => $coupon->coupon_name, 
-                'coupon_discount' => $coupon->coupon_discount, 
-                'discount_amount' => round(Cart::total() * $coupon->coupon_discount/100), 
-                'total_amount' => round(Cart::total() - Cart::total() * $coupon->coupon_discount/100 )
-            ]); 
+            $coupon = Coupon::where('coupon_name', $coupon_name)->first();
+
+            Session::put('coupon', [
+                'coupon_name' => $coupon->coupon_name,
+                'coupon_discount' => $coupon->coupon_discount,
+                'discount_amount' => round(Cart::total() * $coupon->coupon_discount / 100),
+                'total_amount' => round(Cart::total() - Cart::total() * $coupon->coupon_discount / 100)
+            ]);
         }
 
         return response()->json('Increment');
@@ -187,12 +189,46 @@ class FrontCartController extends Controller
         }
     } // End Method
 
-    public function CouponRemove(){
+    public function CouponRemove()
+    {
 
         Session::forget('coupon');
         return response()->json(['success' => 'Coupon Remove Successfully']);
+    } // End Method
 
-    }// End Method
+
+    public function CheckoutCreate()
+    {
+
+        if (Auth::check()) {
+
+            if (Cart::total() > 0) {
+
+                $carts = Cart::content();
+                $cartQty = Cart::count();
+                $cartTotal = Cart::total();
+                $divisions = Division::orderBy('division_name', 'ASC')->get();
+
+                return view('front.checkout.checkout_view', compact('carts', 'cartQty', 'cartTotal', 'divisions'));
+            } else {
+
+                $notification = array(
+                    'message' => 'Shopping At list One Product',
+                    'alert-type' => 'error'
+                );
+
+                return redirect()->to('/')->with($notification);
+            }
+        } else {
+
+            $notification = array(
+                'message' => 'You Need to Login First',
+                'alert-type' => 'error'
+            );
+
+            return redirect()->route('login')->with($notification);
+        }
+    } // End Method
 
 
 
