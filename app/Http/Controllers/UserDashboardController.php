@@ -7,13 +7,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Order;
 
 class UserDashboardController extends Controller
 {
     public function index()
     {
         $userdata = Auth::user();
-        return view('dashboard', compact('userdata'));
+        $orders = Order::where('user_id', auth()->id())->latest()->get();
+        return view('dashboard', compact('userdata', 'orders'));
     }
     public function userlogout(Request $request): RedirectResponse
     {

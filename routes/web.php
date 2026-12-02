@@ -62,8 +62,19 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
     //   change password
 
-    Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');
+    Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');  
 });
+
+
+
+
+
+
+
+
+
+
+
 
 use App\Http\Controllers\Front\HomeController;
 
