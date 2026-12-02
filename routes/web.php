@@ -445,3 +445,10 @@ Route::get('/district-get/ajax/{division_id}', [UsercheckoutController::class, '
 Route::get('/state-get/ajax/{district_id}', [UsercheckoutController::class, 'StateGetAjax']);
 
 Route::post('/checkout/store' , [UsercheckoutController::class, 'CheckoutStore'])->name('checkout.store');
+
+
+
+
+
+use App\Http\Controllers\Admin\OrderController;
+Route::get('/pending/order', [OrderController::class, 'PendingOrder'])->name('pending.order');

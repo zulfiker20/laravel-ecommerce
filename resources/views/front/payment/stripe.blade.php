@@ -34,41 +34,54 @@
 
                         <table class="table no-border">
                             <tbody>
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Subtotal</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h4 class="text-brand text-end">$12.31</h4>
-                                    </td>
-                                </tr>
+                                @if (Session::has('coupon'))
+                                    <tr>
+                                        <td class="cart_total_label">
+                                            <h6 class="text-muted">Subtotal</h6>
+                                        </td>
+                                        <td class="cart_total_amount">
+                                            <h4 class="text-brand text-end">${{ $cartTotal }}</h4>
+                                        </td>
+                                    </tr>
 
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Coupn Name</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h6 class="text-brand text-end">EASYLEA</h6>
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <td class="cart_total_label">
+                                            <h6 class="text-muted">Coupn Name</h6>
+                                        </td>
+                                        <td class="cart_total_amount">
+                                            <h6 class="text-brand text-end"> {{ session()->get('coupon')['coupon_name'] }}
+                                            </h6>
+                                        </td>
+                                    </tr>
 
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Coupon Discount</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h4 class="text-brand text-end">$12.31</h4>
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <td class="cart_total_label">
+                                            <h6 class="text-muted">Coupon Discount</h6>
+                                        </td>
+                                        <td class="cart_total_amount">
+                                            <h4 class="text-brand text-end">
+                                                ${{ session()->get('coupon')['coupon_discount'] }}</h4>
+                                        </td>
+                                    </tr>
 
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Grand Total</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h4 class="text-brand text-end">$12.31</h4>
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <td class="cart_total_label">
+                                            <h6 class="text-muted">Grand Total</h6>
+                                        </td>
+                                        <td class="cart_total_amount">
+                                            <h4 class="text-brand text-end">${{ $cartTotal }}</h4>
+                                        </td>
+                                    </tr>
+                                @else
+                                    <tr>
+                                        <td class="cart_total_label">
+                                            <h6 class="text-muted">Grand Total</h6>
+                                        </td>
+                                        <td class="cart_total_amount">
+                                            <h4 class="text-brand text-end">${{ $cartTotal }}</h4>
+                                        </td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
 
@@ -95,41 +108,21 @@
 
                         <table class="table no-border">
                             <tbody>
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Subtotal</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h4 class="text-brand text-end">$12.31</h4>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Coupn Name</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h6 class="text-brand text-end">EASYLEA</h6>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Coupon Discount</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h4 class="text-brand text-end">$12.31</h4>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="cart_total_label">
-                                        <h6 class="text-muted">Grand Total</h6>
-                                    </td>
-                                    <td class="cart_total_amount">
-                                        <h4 class="text-brand text-end">$12.31</h4>
-                                    </td>
-                                </tr>
+                               <!-- Display a payment form -->
+    <form id="payment-form">
+      <div id="contact-details-element">
+        <!--Stripe.js injects the Contact Details Element-->
+      </div>
+      <h4>Payment</h4>
+      <div id="payment-element">
+        <!--Stripe.js injects the Payment Element-->
+      </div>
+      <button id="submit">
+        <div class="spinner hidden" id="spinner"></div>
+        <span id="button-text">Pay now</span>
+      </button>
+      <div id="payment-message" class="hidden"></div>
+    </form>
                             </tbody>
                         </table>
 
