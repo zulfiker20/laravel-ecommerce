@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class UserDashboardController extends Controller
 {
@@ -78,6 +79,17 @@ class UserDashboardController extends Controller
         $orderItem = OrderItem::with('product')->where('order_id',$order_id)->orderBy('id','DESC')->get();
 
         return view('front.order.order_details',compact('order','orderItem'));
+
+    }// End Method 
+
+
+      public function UserOrderInvoice($order_id){
+
+        $order = Order::with('division','district','state','user')->where('id',$order_id)->where('user_id',Auth::id())->first();
+        $orderItem = OrderItem::with('product')->where('order_id',$order_id)->orderBy('id','DESC')->get();
+
+        $pdf = Pdf::loadView('front.order.order_invoice', compact('order','orderItem'))->setPaper('a4');
+        return $pdf->download('invoice.pdf');
 
     }// End Method 
 }

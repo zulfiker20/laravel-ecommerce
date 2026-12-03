@@ -61,9 +61,10 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/user/profile', [UserDashboardController::class, 'userprofile'])->name('user.profile');
     Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
     //   change password
-    Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');  
+    Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');
 
-    Route::get('/user/order_details/{order_id}', [UserDashboardController::class, 'UserOrderDetails'])->name('user.order_details');  
+    Route::get('/user/order_details/{order_id}', [UserDashboardController::class, 'UserOrderDetails'])->name('user.order_details');
+    Route::get('/user/invoice_download/{order_id}', [UserDashboardController::class, 'UserOrderInvoice'])->name('user.invoice_download');
 });
 
 
@@ -456,11 +457,12 @@ use App\Http\Controllers\User\UsercheckoutController;
 Route::get('/district-get/ajax/{division_id}', [UsercheckoutController::class, 'DistrictGetAjax']);
 Route::get('/state-get/ajax/{district_id}', [UsercheckoutController::class, 'StateGetAjax']);
 
-Route::post('/checkout/store' , [UsercheckoutController::class, 'CheckoutStore'])->name('checkout.store');
+Route::post('/checkout/store', [UsercheckoutController::class, 'CheckoutStore'])->name('checkout.store');
 
 
 
 
 
 use App\Http\Controllers\Admin\OrderController;
+
 Route::get('/pending/order', [OrderController::class, 'PendingOrder'])->name('pending.order');
