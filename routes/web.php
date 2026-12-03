@@ -61,8 +61,9 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/user/profile', [UserDashboardController::class, 'userprofile'])->name('user.profile');
     Route::post('/user/profile/update', [UserDashboardController::class, 'UserProfileUpdate'])->name('user.profile.update');
     //   change password
-
     Route::post('/user/update/password', [UserDashboardController::class, 'userUpdatePassword'])->name('user.update.password');  
+
+    Route::get('/user/order_details/{order_id}', [UserDashboardController::class, 'UserOrderDetails'])->name('user.order_details');  
 });
 
 
