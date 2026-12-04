@@ -144,8 +144,12 @@
         <ul>
             <li> <a href="{{ route('pending.order') }}"><i class="bx bx-right-arrow-alt"></i>Pending Order</a>
             </li>
-
-
+            <li> <a href="{{ route('admin.confirm.order') }}"><i class="bx bx-right-arrow-alt"></i>Confirm Order</a>
+            </li>
+            <li> <a href="{{ route('admin.processing.order') }}"><i class="bx bx-right-arrow-alt"></i>Processing Order</a>
+            </li>
+            <li> <a href="{{ route('admin.picked.order') }}"><i class="bx bx-right-arrow-alt"></i>Picked Order</a>
+            </li>
         </ul>
     </li>
     </ul>

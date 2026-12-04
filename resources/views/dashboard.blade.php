@@ -25,11 +25,7 @@
     <!-- Header  -->
     @include('front.layouts.partials.header')
 
-
     <!-- End Header  -->
-
-
-
 
     <div class="mobile-header-active mobile-header-wrapper-style">
         <div class="mobile-header-wrapper-inner">
@@ -288,7 +284,6 @@
                                                     <table class="table" style="background:#ddd;font-weight: 600;">
                                                         <thead>
                                                             <tr>
-
                                                                 <th>Sl</th>
                                                                 <th>Date</th>
                                                                 <th>Totaly</th>
@@ -296,7 +291,6 @@
                                                                 <th>Invoice</th>
                                                                 <th>Status</th>
                                                                  <th>Actions</th>
-
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -308,33 +302,14 @@
                                                                     <td> ${{ $order->amount }}</td>
                                                                     <td> {{ $order->payment_method }}</td>
                                                                     <td> {{ $order->invoice_no }}</td>
-
                                                                     <td>
-                                                                        @if ($order->status == 'pending')
-                                                                            <span
-                                                                                class="badge rounded-pill bg-warning">Pending</span>
-                                                                        @elseif($order->status == 'confirmed')
-                                                                            <span
-                                                                                class="badge rounded-pill bg-info">Confirm</span>
-                                                                        @elseif(
-                                                                            $order->status ==
-                                                                                'processing
-                                                                        ')
-                                                                            <span
-                                                                                class="badge rounded-pill bg-danger">Processing</span>
-                                                                        @elseif($order->status == 'delivered')
-                                                                            <span
-                                                                                class="badge rounded-pill bg-success">Deliverd</span>
-                                                                        @endif
-
-
+                                                                        {{$order->status}}
                                                                     </td>
                                                                       <td><a href="{{ route('user.order_details', $order->id) }}" class="btn-sm btn-success"><i class="fa fa-eye"></i> View</a>
      <a href="{{ route('user.invoice_download', $order->id) }}" class="btn-sm btn-danger"><i class="fa fa-download"></i> Invoice</a>
             </td>
                                                                 </tr>
                                                             @endforeach
-
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -454,7 +429,6 @@
                                                         </div>
                                                     </div>
 
-
                                                     <div class="row mb-3">
                                                         <div class="col-sm-3">
                                                             <h6 class="mb-0">Confirm New Password</h6>
@@ -466,9 +440,6 @@
                                                         </div>
                                                     </div>
 
-
-
-
                                                     <div class="row">
                                                         <div class="col-sm-3"></div>
                                                         <div class="col-sm-9 text-secondary">
@@ -476,8 +447,6 @@
                                                                 value="Save Changes" />
                                                         </div>
                                                     </div>
-
-
                                                 </form>
                                             </div>
                                         </div>

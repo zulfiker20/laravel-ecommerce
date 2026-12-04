@@ -7,11 +7,8 @@
 
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h4>Permission List</h4>
+                        <h4>Pending Orders</h4>
 
-                        <a href="{{ route('admin.permission.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus"></i> Add Permission
-                        </a>
                     </div>
 
                     <div class="card-body">
@@ -45,16 +42,12 @@
                                             <td>{{ $item->payment_type }}</td>
                                             <td> <span class="badge rounded-pill bg-success"> {{ $item->status }}</span>
                                             </td>
-
                                             <td>
-                                                <a href=" " class="btn btn-info" title="Details"><i
+                                                <a href="{{ route('admin.order_details', $item->id) }}" class="btn btn-info" title="Details"><i
                                                         class="fa fa-eye"></i> </a>
-
-
                                             </td>
                                         </tr>
                                     @endforeach
-
 
                                 </tbody>
                                 <tfoot>

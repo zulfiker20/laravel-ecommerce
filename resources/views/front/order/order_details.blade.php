@@ -143,83 +143,92 @@
             </div>
         </div>
         <div class="container">
-    <div class="row">
-        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12">
 
-            <div class="table-responsive">
+                    <div class="table-responsive">
 
-                <table class="table table-bordered table-hover" style="font-weight: 600;">
+                        <table class="table table-bordered table-hover" style="font-weight: 600;">
 
-                    <thead>
-                        <tr>
-                            <th>Image</th>
-                            <th>Product Name</th>
-                            <th>Vendor Name</th>
-                            <th>Product Code</th>
-                            <th>Color</th>
-                            <th>Size</th>
-                            <th>Quantity</th>
-                            <th>Price</th>
-                        </tr>
-                    </thead>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Vendor Name</th>
+                                    <th>Product Code</th>
+                                    <th>Color</th>
+                                    <th>Size</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
 
-                    <tbody>
+                            <tbody>
 
-                        @foreach($orderItem as $item)
+                                @foreach ($orderItem as $item)
+                                    <tr>
+                                        <td>
+                                            <img src="{{ asset($item->product->product_thambnail) }}"
+                                                style="width:50px; height:50px; object-fit:cover;" alt="Product Image">
+                                        </td>
 
-                            <tr>
-                                <td>
-                                    <img src="{{ asset($item->product->product_thambnail) }}"
-                                         style="width:50px; height:50px; object-fit:cover;"
-                                         alt="Product Image">
-                                </td>
+                                        <td>
+                                            {{ $item->product->product_name }}
+                                        </td>
 
-                                <td>
-                                    {{ $item->product->product_name }}
-                                </td>
+                                        <td>
+                                            @if ($item->vendor_id == null)
+                                                Owner
+                                            @else
+                                                {{ $item->product->vendor->name ?? 'N/A' }}
+                                            @endif
+                                        </td>
 
-                                <td>
-                                    @if($item->vendor_id == NULL)
-                                        Owner
-                                    @else
-                                        {{ $item->product->vendor->name ?? 'N/A' }}
-                                    @endif
-                                </td>
+                                        <td>
+                                            {{ $item->product->product_code }}
+                                        </td>
 
-                                <td>
-                                    {{ $item->product->product_code }}
-                                </td>
+                                        <td>
+                                            {{ $item->color ?? '....' }}
+                                        </td>
 
-                                <td>
-                                    {{ $item->color ?? '....' }}
-                                </td>
+                                        <td>
+                                            {{ $item->size ?? '....' }}
+                                        </td>
 
-                                <td>
-                                    {{ $item->size ?? '....' }}
-                                </td>
+                                        <td>
+                                            {{ $item->qty }}
+                                        </td>
 
-                                <td>
-                                    {{ $item->qty }}
-                                </td>
+                                        <td>
+                                            ${{ $item->price }}
+                                            <br>
+                                            Total = ${{ $item->price * $item->qty }}
+                                        </td>
 
-                                <td>
-                                    ${{ $item->price }}
-                                    <br>
-                                    Total = ${{ $item->price * $item->qty }}
-                                </td>
+                                    </tr>
+                                @endforeach
 
-                            </tr>
+                            </tbody>
 
-                        @endforeach
+                        </table>
 
-                    </tbody>
+                    </div>
 
-                </table>
-
+                </div>
+                @if ($order->status !== 'deliverd')
+                @else
+                    <div class="form-group" style=" font-weight: 600; font-size: initial; color: #000000;
+">
+                        <label>Order Return Reason</label>
+                        <textarea name="return_reason" class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="btn-sm btn-danger">Order Return</button>
+                @endif
+                <!--  // End Return Order Option  -->
             </div>
-
         </div>
-    </div>
-</div>
+
+
     </div>
 @endsection

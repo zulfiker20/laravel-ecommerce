@@ -70,20 +70,9 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
 
 
-
-
-
-
-
-
-
-
 use App\Http\Controllers\Front\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('front.home');
-
-
-
 
 
 
@@ -466,3 +455,13 @@ Route::post('/checkout/store', [UsercheckoutController::class, 'CheckoutStore'])
 use App\Http\Controllers\Admin\OrderController;
 
 Route::get('/pending/order', [OrderController::class, 'PendingOrder'])->name('pending.order');
+Route::get('/admin/order_details/{order_id}', [OrderController::class, 'OrderDetails'])->name('admin.order_details');
+Route::get('/admin/confirm/order', [OrderController::class, 'ConfirmOrder'])->name('admin.confirm.order');
+Route::get('/admin/processing/order', [OrderController::class, 'ProcessingOrder'])->name('admin.processing.order');
+Route::get('/admin/picked/order', [OrderController::class, 'PickedOrder'])->name('admin.picked.order');
+
+
+Route::get('/pending/confirm/{order_id}', [OrderController::class, 'PendingToConfirm'])->name('pending-confirm');
+
+Route::get('/confirm/processing/{order_id}', [OrderController::class, 'ConfirmToProcess'])->name('confirm-processing');
+Route::get('/processing/delivered/{order_id}', [OrderController::class, 'ProcessToDelivered'])->name('processing-delivered');
