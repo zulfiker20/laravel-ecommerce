@@ -12,16 +12,10 @@
     <!--navigation-->
     <ul class="metismenu" id="menu">
         <li>
-            <a href="javascript:;" class="has-arrow">
-                <div class="parent-icon"><i class='bx bx-home-circle'></i>
-                </div>
+            <a href="{{route('admin.dashboard')}}">
+                
                 <div class="menu-title">Dashboard</div>
             </a>
-            <ul>
-                <li> <a href="index.html"><i class="bx bx-right-arrow-alt"></i>Default</a>
-                </li>
-
-            </ul>
         </li>
         <li>
             <a href="javascript:;" class="has-arrow">

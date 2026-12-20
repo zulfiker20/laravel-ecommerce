@@ -19,13 +19,13 @@ class ProductDetailController extends Controller
             ->where('status', 'active')
             ->firstOrFail();
 
-        // Related Products
         $relatedProducts = Product::where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->where('status', 'active')
             ->latest()
-            ->take(8)
+            ->take(4)
             ->get();
+
 
         $color = $product->product_color;
         $product_color = explode(',', $color);
@@ -39,7 +39,8 @@ class ProductDetailController extends Controller
             'relatedProducts',
             'product_color',
             'product_size',
-            'multiImage'
+            'multiImage',
+            'relatedProducts',
         ));
     }
 

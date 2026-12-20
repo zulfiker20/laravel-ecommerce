@@ -10,15 +10,9 @@ use App\Http\Controllers\Front\ProductDetailController;
 use App\Http\Controllers\User\UserWishlistController;
 use App\Http\Controllers\User\UserCompareController;
 
-Route::get('/product/details/{slug}', [ProductDetailController::class, 'ProductDetails'])
-    ->name('product.details');
-
-Route::get('/category/{slug}', [ProductDetailController::class, 'CategoryDetails'])
-    ->name('category.details');
-
-Route::get('/subcategory/{slug}', [ProductDetailController::class, 'SubcategoryDetails'])
-    ->name('subcategory.details');
-
+Route::get('/product/details/{slug}', [ProductDetailController::class, 'ProductDetails'])->name('product.details');
+Route::get('/category/{slug}', [ProductDetailController::class, 'CategoryDetails'])->name('category.details');
+Route::get('/subcategory/{slug}', [ProductDetailController::class, 'SubcategoryDetails'])->name('subcategory.details');
 Route::get('/product/view/modal/{id}', [ProductDetailController::class, 'ProductViewAjax']);
 
 Route::post('/add-to-wishlist/{product_id}', [UserWishlistController::class, 'AddToWishList']);

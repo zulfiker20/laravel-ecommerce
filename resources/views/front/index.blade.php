@@ -134,7 +134,7 @@
                                            </div>
                                            <div class="product-content-wrap">
                                                <div class="product-category">
-                                                   <a href="shop-grid-right.html">Snack</a>
+                                                   <a href="shop-grid-right.html">{{$product->category->name}}</a>
                                                </div>
                                                <h2><a
                                                        href="{{ route('product.details', $product->product_slug) }}">{{ $product->product_name }}</a>
