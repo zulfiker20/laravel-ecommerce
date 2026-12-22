@@ -43,8 +43,11 @@
                                             <td> <span class="badge rounded-pill bg-success"> {{ $item->status }}</span>
                                             </td>
                                             <td>
-                                                <a href="{{ route('admin.order_details', $item->id) }}" class="btn btn-info" title="Details"><i
-                                                        class="fa fa-eye"></i> </a>
+                                               <a href="{{ route('admin.order_details', $item->id) }}" class="btn btn-info" title="Details"><i
+                                                        class="fa fa-eye"></i> 
+                                                   </a>
+                                                    <a href="{{ route('admin.invoice.download', $item->id) }}" class="btn btn-info" title="Invoice Donwload">
+                                                    <i class="fa fa-download"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach

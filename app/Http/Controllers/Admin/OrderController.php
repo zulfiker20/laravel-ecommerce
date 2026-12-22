@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
@@ -61,6 +62,18 @@ class OrderController extends Controller
       public function ProcessToDelivered($order_id){
         Order::findOrFail($order_id)->update(['status' => 'picked']);
         return redirect()->route('admin.picked.order'); 
+
+    }// End Method 
+
+
+
+     public function AdminInvoiceDownload($order_id){
+
+        $order = Order::with('division','district','state','user')->where('id',$order_id)->first();
+        $orderItem = OrderItem::with('product')->where('order_id',$order_id)->orderBy('id','DESC')->get();
+
+        $pdf = Pdf::loadView('admin.order.order_invoice', compact('order','orderItem'))->setPaper('a4');
+        return $pdf->download('invoice.pdf');
 
     }// End Method 
 

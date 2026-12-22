@@ -17,4 +17,8 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Product::class, 'product_id', 'id');
     }
+    public function vendor()
+{
+    return $this->belongsTo(User::class, 'vendor_id', 'id');
+}
 }
