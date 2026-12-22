@@ -130,7 +130,7 @@
                                         <div class="col-12">
                                             <label for="inputCollection" class="form-label">Category</label>
                                             <select name="category_id" class="form-select" id="inputCollection">
-                                                <option></option>
+                                                <option>Select Category</option>
 
                                                 @foreach ($categories as $category)
                                                     <option value="{{ $category->id }}">{{ $category->name }}</option>

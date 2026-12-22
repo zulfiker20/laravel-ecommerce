@@ -48,7 +48,7 @@ class ProductDetailController extends Controller
     {
         $category = Category::where('slug', $slug)->firstOrFail();
         $categories = Category::latest()->get();
-        $newProduct = Product::orderBy('id', 'DESC')->limit(3)->get();
+        $newProduct = Product::orderBy('id', 'DESC')->limit(4)->get();
 
         $products = Product::where('category_id', $category->id)
             ->where('status', 'active')
@@ -84,6 +84,9 @@ class ProductDetailController extends Controller
             'newProduct'
         ));
     }
+
+
+    
     public function ProductViewAjax($id)
     {
 

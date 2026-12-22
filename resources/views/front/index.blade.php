@@ -38,13 +38,18 @@
                    <div class="carausel-10-columns-cover position-relative">
                        <div class="carausel-10-columns" id="carausel-10-columns">
                            @foreach ($categories as $category)
+                            @php
+
+                                $products = App\Models\Product::where('category_id', $category->id)->get();
+
+                            @endphp
                                <div class="card-2 bg-9 wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
                                    <figure class="img-hover-scale overflow-hidden">
                                        <a href="shop-grid-right.html"><img src="{{ asset('$category->image') }}"
                                                alt="" /></a>
                                    </figure>
                                    <h6><a href="shop-grid-right.html">{{ $category->name }}</a></h6>
-                                   <span>26 items</span>
+                                   <span>  {{ count($products) }}</span>
                                </div>
                            @endforeach
                        </div>

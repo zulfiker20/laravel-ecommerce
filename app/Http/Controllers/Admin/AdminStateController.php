@@ -93,5 +93,15 @@ class AdminStateController extends Controller
             ->route('admin.state.index')
             ->with('success', 'State deleted successfully.');
     }
-}
 
+
+
+    public function GetDiv($division_id)
+    {
+        $districts = District::where('division_id', $division_id)
+            ->orderBy('district_name', 'ASC')
+            ->get();
+
+        return response()->json($districts);
+    }
+}

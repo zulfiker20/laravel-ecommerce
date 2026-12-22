@@ -172,15 +172,20 @@
                     <h5 class="section-title style-1 mb-30">Category</h5>
                     <ul>
                         @foreach ($categories->take(5) as $category)
+                            @php
+
+                                $products = App\Models\Product::where('category_id', $category->id)->get();
+
+                            @endphp
                             <li>
                                 <a href="{{ route('category.details', $category->slug) }}">
-                                    <img src="{{ asset('assets/imgs/theme/icons/category-1.svg') }}"
+                                    <img src="{{ asset('front/assets/imgs/theme/icons/category-1.svg') }}"
                                         alt="{{ $category->name }}" />
                                     {{ $category->name }}
                                 </a>
 
                                 <span class="count">
-
+                                    {{ count($products) }}
                                 </span>
                             </li>
                         @endforeach
@@ -194,19 +199,28 @@
                     @foreach ($newProduct as $product)
                         <div class="single-post clearfix">
                             <div class="image">
-                                <img src="{{ asset($product->product_thumbnail) }}" alt="{{ $product->name }}" />
+                                <img src="{{ asset('front/assets/imgs/theme/icons/category-1.svg') }}" alt="{{ $product->name }}" />
                             </div>
 
                             <div class="content pt-10">
-                                <h5>
+                                <h6>
                                     <a href="#">
-                                        {{ $product->name }}
+                                        {{ $product->product_name }}
                                     </a>
-                                </h5>
+                                </h6>
+                                
 
-                                <p class="price mb-0 mt-5">
-                                    ${{ $product->selling_price }}
-                                </p>
+                                @if ($product->discount_price == null)
+                                    <div class="product-price">
+                                        <span>${{ $product->selling_price }}</span>
+                                    </div>
+                                @else
+                                    <div class="product-price">
+                                        <span>${{ $product->discount_price }}</span>
+                                        
+                                    </div>
+                                @endif
+
 
                                 <div class="product-rate">
                                     <div class="product-rating" style="width: 90%"></div>

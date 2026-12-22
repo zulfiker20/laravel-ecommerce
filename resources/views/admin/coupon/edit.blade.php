@@ -94,12 +94,12 @@
                                     class="form-control">
 
                                     <option value="1"
-                                        {{ old('status', $coupon->status) == '1' ? 'selected' : '' }}>
+                                        {{ $coupon->status == 1 ? 'selected' : '' }}>
                                         Active
                                     </option>
 
                                     <option value="0"
-                                        {{ old('status', $coupon->status) == '0' ? 'selected' : '' }}>
+                                       {{ $coupon->status == 0 ? 'selected' : '' }}>
                                         Inactive
                                     </option>
 

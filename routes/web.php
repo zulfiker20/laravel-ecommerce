@@ -84,23 +84,12 @@ use App\Http\Controllers\Admin\CategoryController as AdminCategory;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/category', [AdminCategory::class, 'index'])
-        ->name('category.index');
-
-    Route::get('/category/create', [AdminCategory::class, 'create'])
-        ->name('category.create');
-
-    Route::post('/category/store', [AdminCategory::class, 'store'])
-        ->name('category.store');
-
-    Route::get('/category/edit/{id}', [AdminCategory::class, 'edit'])
-        ->name('category.edit');
-
-    Route::post('/category/update/{id}', [AdminCategory::class, 'update'])
-        ->name('category.update');
-
-    Route::delete('/category/delete/{id}', [AdminCategory::class, 'destroy'])
-        ->name('category.delete');
+    Route::get('/category', [AdminCategory::class, 'index'])->name('category.index');
+    Route::get('/category/create', [AdminCategory::class, 'create'])->name('category.create');
+    Route::post('/category/store', [AdminCategory::class, 'store'])->name('category.store');
+    Route::get('/category/edit/{id}', [AdminCategory::class, 'edit'])->name('category.edit');
+    Route::post('/category/update/{id}', [AdminCategory::class, 'update'])->name('category.update');
+    Route::delete('/category/delete/{id}', [AdminCategory::class, 'destroy'])->name('category.delete');
 });
 
 use App\Http\Controllers\Admin\SubcategoryController as AdminSubcategory;
@@ -108,30 +97,19 @@ use App\Http\Controllers\Admin\SubcategoryController as AdminSubcategory;
 Route::prefix('admin')->name('admin.')->group(function () {
 
     // Subcategory CRUD
-
-    Route::get('subcategory', [AdminSubcategory::class, 'index'])
-        ->name('subcategory.index');
-
-    Route::get('subcategory/create', [AdminSubcategory::class, 'create'])
-        ->name('subcategory.create');
-
-    Route::post('subcategory/store', [AdminSubcategory::class, 'store'])
-        ->name('subcategory.store');
-
-    Route::get('subcategory/edit/{id}', [AdminSubcategory::class, 'edit'])
-        ->name('subcategory.edit');
-
-    Route::post('subcategory/update/{id}', [AdminSubcategory::class, 'update'])
-        ->name('subcategory.update');
-
-    Route::delete('subcategory/delete/{id}', [AdminSubcategory::class, 'destroy'])
-        ->name('subcategory.delete');
-
+    Route::get('subcategory', [AdminSubcategory::class, 'index'])->name('subcategory.index');
+    Route::get('subcategory/create', [AdminSubcategory::class, 'create'])->name('subcategory.create');
+    Route::post('subcategory/store', [AdminSubcategory::class, 'store'])->name('subcategory.store');
+    Route::get('subcategory/edit/{id}', [AdminSubcategory::class, 'edit'])->name('subcategory.edit');
+    Route::post('subcategory/update/{id}', [AdminSubcategory::class, 'update'])->name('subcategory.update');
+    Route::delete('subcategory/delete/{id}', [AdminSubcategory::class, 'destroy']) ->name('subcategory.delete');
     Route::get('/subcategory/ajax/{category_id}', [AdminSubcategory::class, 'GetSubCategory']);
 });
 
 
+ 
 
+  
 use App\Http\Controllers\Admin\AdminBrandController;
 
 Route::get('admin/brands', [AdminBrandController::class, 'index'])
@@ -197,23 +175,12 @@ Route::delete('admin/slider/delete/{id}', [AdminSliderController::class, 'destro
 // Coupon CRUD Routes
 use App\Http\Controllers\Admin\AdminCouponController;
 
-Route::get('admin/coupon', [AdminCouponController::class, 'index'])
-    ->name('admin.coupon.index');
-
-Route::get('admin/coupon/create', [AdminCouponController::class, 'create'])
-    ->name('admin.coupon.create');
-
-Route::post('admin/coupon/store', [AdminCouponController::class, 'store'])
-    ->name('admin.coupon.store');
-
-Route::get('admin/coupon/edit/{id}', [AdminCouponController::class, 'edit'])
-    ->name('admin.coupon.edit');
-
-Route::post('admin/coupon/update/{id}', [AdminCouponController::class, 'update'])
-    ->name('admin.coupon.update');
-
-Route::delete('admin/coupon/delete/{id}', [AdminCouponController::class, 'destroy'])
-    ->name('admin.coupon.delete');
+Route::get('admin/coupon', [AdminCouponController::class, 'index'])->name('admin.coupon.index');
+Route::get('admin/coupon/create', [AdminCouponController::class, 'create'])->name('admin.coupon.create');
+Route::post('admin/coupon/store', [AdminCouponController::class, 'store'])->name('admin.coupon.store');
+Route::get('admin/coupon/edit/{id}', [AdminCouponController::class, 'edit'])->name('admin.coupon.edit');
+Route::post('admin/coupon/update/{id}', [AdminCouponController::class, 'update'])->name('admin.coupon.update');
+Route::delete('admin/coupon/delete/{id}', [AdminCouponController::class, 'destroy'])->name('admin.coupon.delete');
 
 
 use App\Http\Controllers\Admin\AdminRoleController;
@@ -260,66 +227,33 @@ use App\Http\Controllers\Admin\AdminProductController;
 
 // Product CRUD Routes
 
-Route::get('admin/product', [AdminProductController::class, 'index'])
-    ->name('admin.product.index');
-
-Route::get('admin/product/create', [AdminProductController::class, 'create'])
-    ->name('admin.product.create');
-
-Route::post('admin/product/store', [AdminProductController::class, 'store'])
-    ->name('admin.product.store');
-
-Route::get('admin/product/edit/{id}', [AdminProductController::class, 'edit'])
-    ->name('admin.product.edit');
-
-Route::post('admin/product/update/{id}', [AdminProductController::class, 'update'])
-    ->name('admin.product.update');
-
-Route::delete('admin/product/delete/{id}', [AdminProductController::class, 'destroy'])
-    ->name('admin.product.delete');
+Route::get('admin/product', [AdminProductController::class, 'index'])->name('admin.product.index');
+Route::get('admin/product/create', [AdminProductController::class, 'create'])->name('admin.product.create');
+Route::post('admin/product/store', [AdminProductController::class, 'store'])->name('admin.product.store');
+Route::get('admin/product/edit/{id}', [AdminProductController::class, 'edit'])->name('admin.product.edit');
+Route::post('admin/product/update/{id}', [AdminProductController::class, 'update'])->name('admin.product.update');
+Route::delete('admin/product/delete/{id}', [AdminProductController::class, 'destroy'])->name('admin.product.delete');
 
 
 
 use App\Http\Controllers\Admin\AdminDivisionController;
 
-Route::get('/division', [AdminDivisionController::class, 'index'])
-    ->name('admin.division.index');
-
-Route::get('/division/create', [AdminDivisionController::class, 'create'])
-    ->name('admin.division.create');
-
-Route::post('/division/store', [AdminDivisionController::class, 'store'])
-    ->name('admin.division.store');
-
-Route::get('/division/edit/{id}', [AdminDivisionController::class, 'edit'])
-    ->name('admin.division.edit');
-
-Route::post('/division/update/{id}', [AdminDivisionController::class, 'update'])
-    ->name('admin.division.update');
-
-Route::delete('/division/delete/{id}', [AdminDivisionController::class, 'destroy'])
-    ->name('admin.division.delete');
+Route::get('/division', [AdminDivisionController::class, 'index'])->name('admin.division.index');
+Route::get('/division/create', [AdminDivisionController::class, 'create'])->name('admin.division.create');
+Route::post('/division/store', [AdminDivisionController::class, 'store'])->name('admin.division.store');
+Route::get('/division/edit/{id}', [AdminDivisionController::class, 'edit'])->name('admin.division.edit');
+Route::post('/division/update/{id}', [AdminDivisionController::class, 'update'])->name('admin.division.update');
+Route::delete('/division/delete/{id}', [AdminDivisionController::class, 'destroy'])->name('admin.division.delete');
 
 
 use App\Http\Controllers\Admin\AdminDistrictController;
 // District CRUD
-Route::get('/district', [AdminDistrictController::class, 'index'])
-    ->name('admin.district.index');
-
-Route::get('/district/create', [AdminDistrictController::class, 'create'])
-    ->name('admin.district.create');
-
-Route::post('/district/store', [AdminDistrictController::class, 'store'])
-    ->name('admin.district.store');
-
-Route::get('/district/edit/{id}', [AdminDistrictController::class, 'edit'])
-    ->name('admin.district.edit');
-
-Route::post('/district/update/{id}', [AdminDistrictController::class, 'update'])
-    ->name('admin.district.update');
-
-Route::delete('/district/delete/{id}', [AdminDistrictController::class, 'destroy'])
-    ->name('admin.district.delete');
+Route::get('/district', [AdminDistrictController::class, 'index'])->name('admin.district.index');
+Route::get('/district/create', [AdminDistrictController::class, 'create'])->name('admin.district.create');
+Route::post('/district/store', [AdminDistrictController::class, 'store'])->name('admin.district.store');
+Route::get('/district/edit/{id}', [AdminDistrictController::class, 'edit'])->name('admin.district.edit');
+Route::post('/district/update/{id}', [AdminDistrictController::class, 'update'])->name('admin.district.update');
+Route::delete('/district/delete/{id}', [AdminDistrictController::class, 'destroy'])->name('admin.district.delete');
 
 
 
@@ -342,6 +276,8 @@ Route::post('/state/update/{id}', [AdminStateController::class, 'update'])
 
 Route::delete('/state/delete/{id}', [AdminStateController::class, 'destroy'])
     ->name('admin.state.delete');
+
+     Route::get('/admin/division/ajax/{division_id}', [AdminStateController::class, 'GetDiv']);
 
 
 use App\Http\Controllers\Admin\AdminBlogCategoryController;

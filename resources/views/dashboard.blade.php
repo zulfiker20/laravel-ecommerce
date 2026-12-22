@@ -290,7 +290,7 @@
                                                                 <th>Payment</th>
                                                                 <th>Invoice</th>
                                                                 <th>Status</th>
-                                                                 <th>Actions</th>
+                                                                <th>Actions</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -303,11 +303,15 @@
                                                                     <td> {{ $order->payment_method }}</td>
                                                                     <td> {{ $order->invoice_no }}</td>
                                                                     <td>
-                                                                        {{$order->status}}
+                                                                        {{ $order->status }}
                                                                     </td>
-                                                                      <td><a href="{{ route('user.order_details', $order->id) }}" class="btn-sm btn-success"><i class="fa fa-eye"></i> View</a>
-     <a href="{{ route('user.invoice_download', $order->id) }}" class="btn-sm btn-danger"><i class="fa fa-download"></i> Invoice</a>
-            </td>
+                                                                    <td><a href="{{ route('user.order_details', $order->id) }}"
+                                                                            class="btn-sm btn-success"><i
+                                                                                class="fa fa-eye"></i> View</a>
+                                                                        <a href="{{ route('user.invoice_download', $order->id) }}"
+                                                                            class="btn-sm btn-danger"><i
+                                                                                class="fa fa-download"></i> Invoice</a>
+                                                                    </td>
                                                                 </tr>
                                                             @endforeach
                                                         </tbody>
