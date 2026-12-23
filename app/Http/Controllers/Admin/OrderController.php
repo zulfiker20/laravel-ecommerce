@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use Barryvdh\DomPDF\Facade\Pdf;
 
+
 class OrderController extends Controller
 {
     public function PendingOrder()
@@ -51,30 +52,33 @@ class OrderController extends Controller
         return redirect()->route('admin.confirm.order');
     } // End Method 
 
-    public function ConfirmToProcess($order_id){
+    public function ConfirmToProcess($order_id)
+    {
         Order::findOrFail($order_id)->update(['status' => 'processing']);
 
-        return redirect()->route('admin.processing.order'); 
+        return redirect()->route('admin.processing.order');
+    } // End Method 
 
-    }// End Method 
 
-
-      public function ProcessToDelivered($order_id){
+    public function ProcessToDelivered($order_id)
+    {
         Order::findOrFail($order_id)->update(['status' => 'picked']);
-        return redirect()->route('admin.picked.order'); 
-
-    }// End Method 
-
+        return redirect()->route('admin.picked.order');
+    } // End Method 
 
 
-     public function AdminInvoiceDownload($order_id){
 
-        $order = Order::with('division','district','state','user')->where('id',$order_id)->first();
-        $orderItem = OrderItem::with('product')->where('order_id',$order_id)->orderBy('id','DESC')->get();
+    public function AdminInvoiceDownload($order_id)
+    {
 
-        $pdf = Pdf::loadView('admin.order.order_invoice', compact('order','orderItem'))->setPaper('a4');
+        $order = Order::with('division', 'district', 'state', 'user')->where('id', $order_id)->first();
+        $orderItem = OrderItem::with('product')->where('order_id', $order_id)->orderBy('id', 'DESC')->get();
+
+        $pdf = Pdf::loadView('admin.order.order_invoice', compact('order', 'orderItem'))->setPaper('a4');
         return $pdf->download('invoice.pdf');
+    } // End Method 
 
-    }// End Method 
+
+
 
 }

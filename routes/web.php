@@ -59,6 +59,8 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::get('/user/order_details/{order_id}', [UserDashboardController::class, 'UserOrderDetails'])->name('user.order_details');
     Route::get('/user/invoice_download/{order_id}', [UserDashboardController::class, 'UserOrderInvoice'])->name('user.invoice_download');
+
+    Route::post('/return/order/{order_id}', [UserDashboardController::class, 'ReturnOrder'])->name('return.order');
 });
 
 
@@ -395,3 +397,5 @@ Route::get('/confirm/processing/{order_id}', [OrderController::class, 'ConfirmTo
 Route::get('/processing/delivered/{order_id}', [OrderController::class, 'ProcessToDelivered'])->name('processing-delivered');
 
 Route::get('/admin/invoice/download/{order_id}' , [OrderController::class, 'AdminInvoiceDownload'])->name('admin.invoice.download');
+
+
