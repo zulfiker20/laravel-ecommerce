@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Vendor\VendorController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\Admin\AdminSetupController;
+use App\Http\Controllers\Admin\ReturnController;
 use App\Http\Controllers\Front\ProductDetailController;
 use App\Http\Controllers\User\UserWishlistController;
 use App\Http\Controllers\User\UserCompareController;
@@ -64,8 +65,9 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 });
 
 
-
-
+Route::get('/return/request', [ReturnController::class, 'ReturnRequest'])->name('return.request');
+Route::get('/return/request/approved/{order_id}', [ReturnController::class, 'ReturnRequestApproved'])->name('return.request.approved');
+ Route::get('/complete/return/request' , [ReturnController::class, 'CompleteReturnRequest'])->name('complete.return.request');
 use App\Http\Controllers\Front\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('front.home');
@@ -104,14 +106,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('subcategory/store', [AdminSubcategory::class, 'store'])->name('subcategory.store');
     Route::get('subcategory/edit/{id}', [AdminSubcategory::class, 'edit'])->name('subcategory.edit');
     Route::post('subcategory/update/{id}', [AdminSubcategory::class, 'update'])->name('subcategory.update');
-    Route::delete('subcategory/delete/{id}', [AdminSubcategory::class, 'destroy']) ->name('subcategory.delete');
+    Route::delete('subcategory/delete/{id}', [AdminSubcategory::class, 'destroy'])->name('subcategory.delete');
     Route::get('/subcategory/ajax/{category_id}', [AdminSubcategory::class, 'GetSubCategory']);
 });
 
 
- 
 
-  
+
+
 use App\Http\Controllers\Admin\AdminBrandController;
 
 Route::get('admin/brands', [AdminBrandController::class, 'index'])
@@ -279,7 +281,7 @@ Route::post('/state/update/{id}', [AdminStateController::class, 'update'])
 Route::delete('/state/delete/{id}', [AdminStateController::class, 'destroy'])
     ->name('admin.state.delete');
 
-     Route::get('/admin/division/ajax/{division_id}', [AdminStateController::class, 'GetDiv']);
+Route::get('/admin/division/ajax/{division_id}', [AdminStateController::class, 'GetDiv']);
 
 
 use App\Http\Controllers\Admin\AdminBlogCategoryController;
@@ -396,6 +398,4 @@ Route::get('/pending/confirm/{order_id}', [OrderController::class, 'PendingToCon
 Route::get('/confirm/processing/{order_id}', [OrderController::class, 'ConfirmToProcess'])->name('confirm-processing');
 Route::get('/processing/delivered/{order_id}', [OrderController::class, 'ProcessToDelivered'])->name('processing-delivered');
 
-Route::get('/admin/invoice/download/{order_id}' , [OrderController::class, 'AdminInvoiceDownload'])->name('admin.invoice.download');
-
-
+Route::get('/admin/invoice/download/{order_id}', [OrderController::class, 'AdminInvoiceDownload'])->name('admin.invoice.download');

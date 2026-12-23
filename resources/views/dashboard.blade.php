@@ -226,6 +226,13 @@
                                                     class="fi-rs-shopping-bag mr-10"></i>Orders</a>
                                         </li>
                                         <li class="nav-item">
+                                            <a class="nav-link" id="return-orders-tab" data-bs-toggle="tab"
+                                                href="#return-orders" role="tab" aria-controls="return-orders"
+                                                aria-selected="false">
+                                                <i class="fi-rs-refresh mr-10"></i> Return Orders
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
                                             <a class="nav-link" id="track-orders-tab" data-bs-toggle="tab"
                                                 href="#track-orders" role="tab" aria-controls="track-orders"
                                                 aria-selected="false"><i
@@ -303,7 +310,25 @@
                                                                     <td> {{ $order->payment_method }}</td>
                                                                     <td> {{ $order->invoice_no }}</td>
                                                                     <td>
-                                                                        {{ $order->status }}
+
+                                                                        @if ($order->status == 'pending')
+                                                                            <span
+                                                                                class="badge rounded-pill bg-warning">Pending</span>
+                                                                        @elseif($order->status == 'confirm')
+                                                                            <span
+                                                                                class="badge rounded-pill bg-info">Confirm</span>
+                                                                        @elseif($order->status == 'processing')
+                                                                            <span
+                                                                                class="badge rounded-pill bg-dark">Processing</span>
+                                                                        @elseif($order->status == 'deliverd')
+                                                                            <span
+                                                                                class="badge rounded-pill bg-success">Deliverd</span>
+                                                                        @endif
+                                                                        @if ($order->return_order == 1)
+                                                                            <span class="badge rounded-pill "
+                                                                                style="background:red;">Return</span>
+                                                                        @else
+                                                                        @endif
                                                                     </td>
                                                                     <td><a href="{{ route('user.order_details', $order->id) }}"
                                                                             class="btn-sm btn-success"><i
@@ -316,6 +341,97 @@
                                                             @endforeach
                                                         </tbody>
                                                     </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="return-orders" role="tabpanel"
+                                        aria-labelledby="return-orders-tab">
+
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="mb-0">Your Return Orders</h3>
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+
+                                                    <table class="table" style="background:#ddd;font-weight:600;">
+
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Sl</th>
+                                                                <th>Date</th>
+                                                                <th>Total</th>
+                                                                <th>Payment</th>
+                                                                <th>Invoice</th>
+                                                                <th>Return </th>
+                                                                <th>Actions</th>
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            @php
+                                                                
+                                                                $returnOrders = \App\Models\Order::where('user_id',Auth::id())->where('return_reason','!=',NULL)->orderBy('id','DESC')->get();
+
+                                                            @endphp
+
+                                                            @forelse ($returnOrders as $key => $order)
+                                                                <tr>
+                                                                    <td>{{ $loop->iteration }}</td>
+
+                                                                    <td>{{ $order->order_date }}</td>
+
+                                                                    <td>${{ $order->amount }}</td>
+
+                                                                    <td>{{ $order->payment_method }}</td>
+
+                                                                    <td>{{ $order->invoice_no }}</td>
+
+                                                                    <td>
+                                                                        @if ($order->return_order == 0)
+                                                                            <span
+                                                                                class="badge rounded-pill bg-warning">No
+                                                                                Retrun Request</span>
+                                                                        @elseif($order->return_order == 1)
+                                                                            <span
+                                                                                class="badge rounded-pill bg-danger">Pedding</span>
+                                                                        @elseif($order->return_order == 2)
+                                                                            <span
+                                                                                class="badge rounded-pill bg-success">Success</span>
+                                                                        @endif
+
+                                                                    </td>
+
+                                                                    <td>
+                                                                        <a href="{{ route('user.order_details', $order->id) }}"
+                                                                            class="btn-sm btn-success">
+                                                                            <i class="fa fa-eye"></i> View
+                                                                        </a>
+
+                                                                        <a href="{{ route('user.invoice_download', $order->id) }}"
+                                                                            class="btn-sm btn-danger">
+                                                                            <i class="fa fa-download"></i> Invoice
+                                                                        </a>
+                                                                    </td>
+
+                                                                </tr>
+
+                                                            @empty
+
+                                                                <tr>
+                                                                    <td colspan="7" class="text-center">
+                                                                        <h5>No Return Orders Found!</h5>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforelse
+
+                                                        </tbody>
+
+                                                    </table>
+
                                                 </div>
                                             </div>
                                         </div>
