@@ -226,7 +226,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/user/delete/{id}', [AdminSetupController::class, 'destroy'])->name('user.delete');
 });
 
-
+Route::get('/test-permission', [AdminSetupController::class, 'testPermission'])
+    ->middleware('auth');
 use App\Http\Controllers\Admin\AdminProductController;
 
 // Product CRUD Routes

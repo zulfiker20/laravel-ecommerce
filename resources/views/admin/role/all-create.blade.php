@@ -47,52 +47,35 @@
 
                                     <hr>
 
-                                    <div class="row">
 
-                                        {{-- Permission Groups --}}
-                                        <div class="col-3">
-                                            @foreach ($permission_groups as $group)
-                                                <div class="custom-control custom-checkbox">
-                                                    <input class="custom-control-input group-check" type="checkbox"
-                                                        id="group_{{ $loop->index }}"
-                                                        data-group="group_{{ $loop->index }}_checkbox">
 
-                                                    <label for="group_{{ $loop->index }}"
-                                                        class="custom-control-label text-capitalize">
+                                    @foreach ($permission_groups as $group)
+                                        <div class="row mb-3"><!-- // Start row -->
+                                            <div class="col-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox">
+                                                    <label class="form-check-label">
                                                         {{ $group->group_name }}
                                                     </label>
                                                 </div>
-                                            @endforeach
-                                        </div>
+                                            </div>
 
-                                        {{-- Individual Permissions --}}
-                                        <div class="col-9">
-                                            @foreach ($permission_groups as $group)
-                                                <div class="group_{{ $loop->index }}_checkbox">
+                                            <div class="col-9">
+                                              
 
-                                                    @foreach ($permissions as $permission)
-                                                        @if ($permission->group_name == $group->group_name)
-                                                            <div class="custom-control custom-checkbox">
+                                                @foreach ($permissions as $permission)
+                                                    <div class="form-check">
+                                                        <label class="form-check-label">
+                                                            <input class="form-check-input" type="checkbox"
+                                                                name="permissions[]" value="{{ $permission->id }}">
+                                                            {{ $permission->name }}
+                                                        </label>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        </div><!-- // end row -->
+                                    @endforeach
 
-                                                                <input name="permissions[]"
-                                                                    class="custom-control-input permission-check"
-                                                                    type="checkbox" id="permission_{{ $permission->id }}"
-                                                                    value="{{ $permission->id }}">
-
-                                                                <label for="permission_{{ $permission->id }}"
-                                                                    class="custom-control-label">
-                                                                    {{ $permission->name }}
-                                                                </label>
-
-                                                            </div>
-                                                        @endif
-                                                    @endforeach
-
-                                                </div>
-                                            @endforeach
-                                        </div>
-
-                                    </div>
 
                                 </div>
 

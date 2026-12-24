@@ -117,7 +117,7 @@
 
                                 <div class="col-sm-10">
                                     <select name="role" class="form-control" required>
-
+                                        <option value="" selected disabled>Select Role</option>
                                         @foreach ($roles as $role)
                                             <option value="{{ $role->id }}">
                                                 {{ $role->name }}

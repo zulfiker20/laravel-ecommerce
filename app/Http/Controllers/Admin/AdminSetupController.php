@@ -127,18 +127,35 @@ class AdminSetupController extends Controller
 
 
     // // Delete User
-   public function destroy($id)
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+
+        // Remove User Roles
+        $user->syncRoles([]);
+
+        // Delete User
+        $user->delete();
+
+        return redirect()
+            ->route('admin.user.index')
+            ->with('success', 'User deleted successfully.');
+    }
+
+    // Test Permission
+public function testPermission()
 {
-    $user = User::findOrFail($id);
+    $user = auth()->user();
 
-    // Remove User Roles
-    $user->syncRoles([]);
+    dd([
+        'user_name' => $user->name,
+        'user_role' => $user->role,
+        'spatie_roles' => $user->getRoleNames(),
 
-    // Delete User
-    $user->delete();
+        'all_permissions' => $user->getAllPermissions()
+            ->pluck('name'),
 
-    return redirect()
-        ->route('admin.user.index')
-        ->with('success', 'User deleted successfully.');
+        'can_brand_menu' => $user->can('brand.menu'),
+    ]);
 }
 }
