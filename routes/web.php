@@ -50,6 +50,16 @@ Route::middleware(['auth', 'role:vendor'])->group(function () {
 Route::get('/vendor/login', [VendorController::class, 'login'])->name('vendor.login');
 
 
+Route::get('/become/vendor', [VendorController::class, 'BecomeVendor'])->name('become.vendor');
+Route::post('/vendor/register', [VendorController::class, 'VendorRegister'])->name('vendor.register');
+Route::get('/inactive/vendor', [VendorController::class, 'InactiveVendor'])->name('inactive.vendor');
+Route::get('/inactive/vendor/details/{id}', [VendorController::class, 'InactiveVendorDetails'])->name('inactive.vendor.details');
+Route::get('/active/vendor/details/{id}', [VendorController::class, 'ActiveVendorDetails'])->name('active.vendor.details');
+Route::post('/active/vendor/approve/{vendor_id}', [VendorController::class, 'ActiveVendorApprove'])->name('active.vendor.approve');
+Route::post('/inactive/vendor/approve/{vendor_id}', [VendorController::class, 'InActiveVendorApprove'])->name('inactive.vendor.approve');
+Route::get('/active/vendor', [VendorController::class, 'activeVendor'])->name('active.vendor');
+
+
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::get('/user/logout', [UserDashboardController::class, 'userlogout'])->name('user.logout');
@@ -67,7 +77,8 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
 Route::get('/return/request', [ReturnController::class, 'ReturnRequest'])->name('return.request');
 Route::get('/return/request/approved/{order_id}', [ReturnController::class, 'ReturnRequestApproved'])->name('return.request.approved');
- Route::get('/complete/return/request' , [ReturnController::class, 'CompleteReturnRequest'])->name('complete.return.request');
+Route::get('/complete/return/request', [ReturnController::class, 'CompleteReturnRequest'])->name('complete.return.request');
+
 use App\Http\Controllers\Front\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('front.home');
@@ -226,8 +237,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/user/delete/{id}', [AdminSetupController::class, 'destroy'])->name('user.delete');
 });
 
-Route::get('/test-permission', [AdminSetupController::class, 'testPermission'])
-    ->middleware('auth');
+
 use App\Http\Controllers\Admin\AdminProductController;
 
 // Product CRUD Routes

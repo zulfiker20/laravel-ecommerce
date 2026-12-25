@@ -111,4 +111,98 @@ class VendorController extends Controller
         ]);
         return back()->with("status", " Password Changed Successfully");
     }
+
+    public function BecomeVendor()
+    {
+        return view('auth.become_vendor');
+    } // End Mehtod 
+
+    public function VendorRegister(Request $request)
+    {
+
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'confirmed'],
+        ]);
+
+        $user = User::create([
+            'name' => $request->name,
+            'username' => $request->username,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'vendor_join' => $request->vendor_join,
+            'password' => Hash::make($request->password),
+            'role' => 'vendor',
+            'status' => 'inactive',
+        ]);
+
+        $notification = array(
+            'message' => 'Vendor Registered Successfully',
+            'alert-type' => 'success'
+        );
+
+        return redirect()->route('vendor.login')->with($notification);
+    } // End Mehtod 
+
+    public function InactiveVendor()
+    {
+        $inActiveVendor = User::where('status', 'inactive')->where('role', 'vendor')->latest()->get();
+        return view('admin.vendor.inactive_vendor', compact('inActiveVendor'));
+    } // End Mehtod 
+
+    public function ActiveVendor()
+    {
+        $ActiveVendor = User::where('status', 'active')->where('role', 'vendor')->latest()->get();
+        return view('admin.vendor.active_vendor', compact('ActiveVendor'));
+    } // End Mehtod 
+
+
+    public function InactiveVendorDetails($id)
+    {
+
+        $inactiveVendorDetails = User::findOrFail($id);
+        return view('admin.vendor.inactive_vendor_details', compact('inactiveVendorDetails'));
+    } // End Mehtod 
+
+    public function ActiveVendorDetails($id)
+    {
+
+        $activeVendorDetails = User::findOrFail($id);
+        return view('admin.vendor.active_vendor_details', compact('activeVendorDetails'));
+    } // End Mehtod 
+
+
+
+    public function ActiveVendorApprove($vendor_id)
+    {
+        $vendor = User::findOrFail($vendor_id);
+
+        $vendor->update([
+            'status' => 'active'
+        ]);
+
+        $notification = array(
+            'message' => 'Vendor Active Successfully',
+            'alert-type' => 'success'
+        );
+
+        return redirect()->route('active.vendor')->with($notification);
+    } // End Method
+
+    public function InActiveVendorApprove($vendor_id)
+    {
+        $vendor = User::findOrFail($vendor_id);
+
+        $vendor->update([
+            'status' => 'inactive'
+        ]);
+
+        $notification = array(
+            'message' => 'Vendor Inactive Successfully',
+            'alert-type' => 'success'
+        );
+
+        return redirect()->route('inactive.vendor')->with($notification);
+    } // End Method
 }

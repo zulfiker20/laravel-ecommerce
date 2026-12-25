@@ -304,6 +304,30 @@
             </ul>
         </li>
 
+         <!-- vendor Manage -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon">
+                    <i class="bx bx-category"></i>
+                </div>
+                <div class="menu-title">vendor Manage</div>
+            </a>
+
+            <ul>
+                <li>
+                    <a href="{{ route('inactive.vendor') }}">
+                        <i class="bx bx-right-arrow-alt"></i>inactive vendor
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('active.vendor') }}">
+                        <i class="bx bx-right-arrow-alt"></i>active vendor
+                    </a>
+                </li>
+            </ul>
+        </li>
+
     </ul>
     <!-- End Navigation -->
 </div>

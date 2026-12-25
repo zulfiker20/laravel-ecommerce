@@ -142,20 +142,4 @@ class AdminSetupController extends Controller
             ->with('success', 'User deleted successfully.');
     }
 
-    // Test Permission
-public function testPermission()
-{
-    $user = auth()->user();
-
-    dd([
-        'user_name' => $user->name,
-        'user_role' => $user->role,
-        'spatie_roles' => $user->getRoleNames(),
-
-        'all_permissions' => $user->getAllPermissions()
-            ->pluck('name'),
-
-        'can_brand_menu' => $user->can('brand.menu'),
-    ]);
-}
 }
