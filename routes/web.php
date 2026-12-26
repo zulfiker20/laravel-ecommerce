@@ -4,12 +4,13 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Vendor\VendorController;
+use App\Http\Controllers\Vendor\VendorProductController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\Admin\AdminSetupController;
 use App\Http\Controllers\Admin\ReturnController;
 use App\Http\Controllers\Front\ProductDetailController;
 use App\Http\Controllers\User\UserWishlistController;
-use App\Http\Controllers\User\UserCompareController;
+use App\Http\Controllers\User\UserCompareController; 
 
 Route::get('/product/details/{slug}', [ProductDetailController::class, 'ProductDetails'])->name('product.details');
 Route::get('/category/{slug}', [ProductDetailController::class, 'CategoryDetails'])->name('category.details');
@@ -248,6 +249,18 @@ Route::post('admin/product/store', [AdminProductController::class, 'store'])->na
 Route::get('admin/product/edit/{id}', [AdminProductController::class, 'edit'])->name('admin.product.edit');
 Route::post('admin/product/update/{id}', [AdminProductController::class, 'update'])->name('admin.product.update');
 Route::delete('admin/product/delete/{id}', [AdminProductController::class, 'destroy'])->name('admin.product.delete');
+
+
+
+
+// Vendor Product CRUD Routes
+
+Route::get('vendor/product', [VendorProductController::class, 'index'])->name('vendor.product.index');
+Route::get('vendor/product/create', [VendorProductController::class, 'create'])->name('vendor.product.create');
+Route::post('vendor/product/store', [VendorProductController::class, 'store'])->name('vendor.product.store');
+Route::get('vendor/product/edit/{id}', [VendorProductController::class, 'edit'])->name('vendor.product.edit');
+Route::post('vendor/product/update/{id}', [VendorProductController::class, 'update'])->name('vendor.product.update');
+Route::delete('vendor/product/delete/{id}', [VendorProductController::class, 'destroy'])->name('vendor.product.delete');
 
 
 
