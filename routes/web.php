@@ -10,7 +10,7 @@ use App\Http\Controllers\Admin\AdminSetupController;
 use App\Http\Controllers\Admin\ReturnController;
 use App\Http\Controllers\Front\ProductDetailController;
 use App\Http\Controllers\User\UserWishlistController;
-use App\Http\Controllers\User\UserCompareController; 
+use App\Http\Controllers\User\UserCompareController;
 
 Route::get('/product/details/{slug}', [ProductDetailController::class, 'ProductDetails'])->name('product.details');
 Route::get('/category/{slug}', [ProductDetailController::class, 'CategoryDetails'])->name('category.details');
@@ -262,10 +262,17 @@ Route::get('vendor/product/edit/{id}', [VendorProductController::class, 'edit'])
 Route::post('vendor/product/update/{id}', [VendorProductController::class, 'update'])->name('vendor.product.update');
 Route::delete('vendor/product/delete/{id}', [VendorProductController::class, 'destroy'])->name('vendor.product.delete');
 
+use App\Http\Controllers\Vendor\VendorOrderController;
 
+// Vendor order  Routes
+Route::get('/vendor/order', [VendorOrderController::class, 'VendorOrder'])->name('vendor.order');
+
+use App\Http\Controllers\Admin\ActiveUserController;
+
+Route::get('/all/user', [ActiveUserController::class, 'AllUser'])->name('all-user');
+Route::get('/all/vendor', [ActiveUserController::class, 'AllVendor'])->name('all-vendor');
 
 use App\Http\Controllers\Admin\AdminDivisionController;
-
 Route::get('/division', [AdminDivisionController::class, 'index'])->name('admin.division.index');
 Route::get('/division/create', [AdminDivisionController::class, 'create'])->name('admin.division.create');
 Route::post('/division/store', [AdminDivisionController::class, 'store'])->name('admin.division.store');
