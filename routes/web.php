@@ -251,6 +251,9 @@ Route::post('admin/product/update/{id}', [AdminProductController::class, 'update
 Route::delete('admin/product/delete/{id}', [AdminProductController::class, 'destroy'])->name('admin.product.delete');
 
 
+Route::get('/product/stock' , [AdminProductController::class, 'ProductStock'])->name('product.stock');
+
+
 
 
 // Vendor Product CRUD Routes

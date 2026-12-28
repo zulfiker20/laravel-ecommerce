@@ -200,4 +200,11 @@ class AdminProductController extends Controller
             ->route('admin.product.index')
             ->with('success', 'Product deleted successfully.');
     }
+
+      public function ProductStock(){
+
+        $products = Product::latest()->get();
+        return view('admin.product.product_stock',compact('products'));
+
+    }// End Method 
 }

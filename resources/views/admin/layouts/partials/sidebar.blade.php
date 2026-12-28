@@ -347,9 +347,29 @@
 
                 <li>
                     <a href="{{ route('all-vendor') }}">
-                        <i class="bx bx-right-arrow-alt"></i>States
+                        <i class="bx bx-right-arrow-alt"></i>vendor
                     </a>
                 </li>
+            </ul>
+        </li>
+        
+         <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon">
+                    <i class="bx bx-category"></i>
+                </div>
+                <div class="menu-title">stock manage</div>
+            </a>
+
+            <ul>
+                <li>
+                    <a href="{{ route('product.stock') }}">
+                        <i class="bx bx-right-arrow-alt"></i>stocks
+                    </a>
+                </li>
+
+               
+
             </ul>
         </li>
 
